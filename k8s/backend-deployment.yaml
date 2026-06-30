@@ -13,9 +13,11 @@ spec:
       labels:
         app: tienda-backend
     spec:
+      nodeSelector:
+        topology.kubernetes.io/zone: us-east-1a   # <-- ESTO OBLIGA A RESTRIGIRLO A LA SUBRED CON INTERNET
       containers:
         - name: backend
-          image: 542768639545.dkr.ecr.us-east-1.amazonaws.com/tienda-backend:eks-v1 # Colocar uri de tu imagen en ECR
+          image: 945994693966.dkr.ecr.us-east-1.amazonaws.com/tienda-backend:eks-v1 # Colocar uri de tu imagen en ECR
           ports:
             - containerPort: 3001
           env:
